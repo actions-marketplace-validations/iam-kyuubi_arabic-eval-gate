@@ -2,7 +2,7 @@
 
 **A GitHub Action that fails the pull request when your LLM or RAG system gets worse, overall or for one dialect, and posts a table on the PR that shows where.**
 
-[![ci](https://github.com/Cavendish02/arabic-eval-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/Cavendish02/arabic-eval-gate/actions/workflows/ci.yml)
+[![ci](https://github.com/iam-kyuubi/arabic-eval-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/iam-kyuubi/arabic-eval-gate/actions/workflows/ci.yml)
 [![Marketplace](https://img.shields.io/badge/Marketplace-arabic--eval--gate-blue?logo=github)](https://github.com/marketplace/actions/arabic-aware-llm-eval-gate)
 
 ![The comment the action posted on Wāha's pull request (real run)](docs/pr-comment.png)
@@ -13,8 +13,8 @@ No API key, no LLM judge, no hosted account, and no dependencies (plain Python s
 
 | Project | What it gates | Golden set | Metrics | Baseline today |
 | --- | --- | --- | --- | --- |
-| [Wāha](https://github.com/Cavendish02/arabic-merchant-rag): Arabic e-commerce RAG | retrieval | 42 verified questions, 14 per dialect (MSA, Gulf, Egyptian) | recall@5, MRR | recall@5 0.786 (MSA 0.929 · Gulf 0.786 · Egyptian 0.643) |
-| [Raddad](https://github.com/Cavendish02/whatsapp-ai-agent-ar): WhatsApp assistant | intent routing | 300 rows: dev 200 + 100 out-of-scope from Amazon MASSIVE (the hidden set is never sent) | exact label match, by category and set | 0.860 overall (dev 0.800 · MASSIVE 0.980 · FAQ 0.739 · booking 0.933) |
+| [Wāha](https://github.com/iam-kyuubi/arabic-merchant-rag): Arabic e-commerce RAG | retrieval | 42 verified questions, 14 per dialect (MSA, Gulf, Egyptian) | recall@5, MRR | recall@5 0.786 (MSA 0.929 · Gulf 0.786 · Egyptian 0.643) |
+| [Raddad](https://github.com/iam-kyuubi/whatsapp-ai-agent-ar): WhatsApp assistant | intent routing | 300 rows: dev 200 + 100 out-of-scope from Amazon MASSIVE (the hidden set is never sent) | exact label match, by category and set | 0.860 overall (dev 0.800 · MASSIVE 0.980 · FAQ 0.739 · booking 0.933) |
 
 Wāha already had a recall@5 ≥ 0.75 floor. Losing **one** Egyptian question (recall 0.643 → 0.571) leaves overall recall at 0.762, so the floor still passes. The gate fails it, naming `dialect=egy`. This was checked by editing one row of Wāha's real predictions and rerunning.
 
@@ -43,7 +43,7 @@ Both baselines are copied from real CI runs. They match each project's own `resu
 permissions: { contents: read, pull-requests: write }
 steps:
   - run: python -m my_eval --predictions predictions.jsonl
-  - uses: Cavendish02/arabic-eval-gate@v1
+  - uses: iam-kyuubi/arabic-eval-gate@v1
     with:
       predictions: predictions.jsonl
       metrics: exact,f1,recall@5,mrr,citation
@@ -98,4 +98,4 @@ pip install pytest && pytest -q
 Designed and built it end to end: the file contract, metrics, Arabic normalisation rules, baseline and slice gating, the PR comment, the self-testing CI, and adoption in two of my projects.
 
 ## Author
-Mohammed Abdullah: Full-Stack & AI Engineer · [GitHub](https://github.com/Cavendish02) · MIT licence
+Mohammed Abdullah: Full-Stack & AI Engineer · [GitHub](https://github.com/iam-kyuubi) · MIT licence

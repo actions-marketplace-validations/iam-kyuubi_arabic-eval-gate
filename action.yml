@@ -1,6 +1,6 @@
 name: Arabic-aware LLM Eval Gate
 description: Fail the PR when LLM or RAG quality drops, overall or per dialect. Arabic-aware, PR comment table, no API keys.
-author: Cavendish02
+author: iam-kyuubi
 branding:
   icon: check-circle
   color: green

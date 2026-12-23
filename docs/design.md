@@ -83,7 +83,7 @@ One comment, found by a hidden marker and edited in place. It has a ✅/❌ head
 | P1 | Core: normalise, metrics, scoring, compare, report (stdlib Python) | `pytest` green locally; it covers every normalisation rule, every metric, and the pass/fail edges of compare |
 | P2 | Action wrapper: `action.yml` composite, CLI, step summary, PR comment upsert | self-test workflow runs the action on `examples/` in its own CI: one job expected to pass, one expected to fail (checked with `continue-on-error` + an assertion) |
 | P3 | Repo hygiene: MIT, CI badge, gitleaks with fetch-depth 0, `.env.example` (none needed: noted), topics, tag `v1.0.0` + moving `v1` | CI green on GitHub |
-| P4 | Adoption: Waha (retrieval: recall@5, mrr, by dialect) and Raddad (labels: exact, by category) emit `predictions.jsonl`, commit a baseline, call `Cavendish02/arabic-eval-gate@v1` | both repos' CI is green with the action; the numbers match each repo's existing `results.md` (verified by rerunning) |
+| P4 | Adoption: Waha (retrieval: recall@5, mrr, by dialect) and Raddad (labels: exact, by category) emit `predictions.jsonl`, commit a baseline, call `iam-kyuubi/arabic-eval-gate@v1` | both repos' CI is green with the action; the numbers match each repo's existing `results.md` (verified by rerunning) |
 | P5 | Docs: README as a case study (one-liner, badge, screenshot of a real PR comment, results, how it works, engineering highlights, what didn't work, run it, my role, author) | every number in the README comes from a CI run |
 | P6 | Marketplace listing: `branding` in action.yml, unique name, release notes | listed via the release UI once the repo is public |
 | P7 | Two LinkedIn post drafts | drafted outside the repo |
